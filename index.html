@@ -1,222 +1,1263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smash Badminton</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Roboto', sans-serif;
-      background: #fff;
-      color: #222;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMASH - Badminton School & Sports Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors */
+            --brand-red: #E53935;
+            --dark-background: #1A1A1A;
+            --pure-black: #000000;
+            --pure-white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --medium-gray: #666666;
+            --gold-accent: #FFD700;
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            
+            /* Spacing */
+            --container-max-width: 1200px;
+            --section-padding: 80px 0;
+            --border-radius: 8px;
+        }
 
-    /* Navbar */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 8%;
-      background: #000;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    header .logo {
-      display: flex;
-      align-items: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 20px;
-    }
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--pure-black);
+            background-color: var(--pure-white);
+        }
 
-    header nav a {
-      margin: 0 12px;
-      text-decoration: none;
-      color: #fff;
-      font-size: 14px;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
-    header .btn-join {
-      background: linear-gradient(90deg, #ff3b2d, #e60000);
-      padding: 8px 18px;
-      border-radius: 4px;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-    }
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-primary);
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
 
-    /* Hero Section */
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 60px 8%;
-      position: relative;
-      overflow: hidden;
-    }
+        h1 { font-size: 3rem; font-weight: 900; }
+        h2 { font-size: 2.25rem; font-weight: 700; }
+        h3 { font-size: 1.75rem; font-weight: 600; }
+        p { font-size: 1.125rem; margin-bottom: 1em; }
+        small { font-size: 0.875rem; }
 
-    /* background split */
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 55%;
-      height: 100%;
-      background: #fff5f5; /* light pink */
-      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
-      z-index: 0;
-    }
+        /* Header */
+        .header {
+            background-color: var(--dark-background);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
 
-    /* Left side */
-    .hero-text {
-      max-width: 50%;
-      position: relative;
-      z-index: 1;
-    }
+        .header-top {
+            background-color: var(--pure-black);
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--pure-white);
+        }
 
-    .hero-text .badge {
-      display: inline-block;
-      background: linear-gradient(90deg, #000, #555);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-bottom: 15px;
-    }
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    .hero-text h1 {
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1.2;
-      margin: 10px 0;
-    }
+        .header-main {
+            padding: 15px 0;
+        }
 
-    .hero-text h1 span {
-      color: #e60000;
-    }
+        .header-main .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    .hero-text p {
-      color: #666;
-      line-height: 1.6;
-      margin-bottom: 20px;
-      max-width: 400px;
-    }
+        .logo {
+            display: flex;
+            align-items: center;
+            color: var(--pure-white);
+            text-decoration: none;
+            font-family: var(--font-primary);
+            font-weight: 900;
+        }
 
-    .stats {
-      display: flex;
-      gap: 30px;
-      margin: 20px 0;
-    }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--brand-red);
+            margin-right: 10px;
+            position: relative;
+            transform: rotate(45deg);
+        }
 
-    .stats div {
-      font-size: 14px;
-      font-weight: 500;
-    }
+        .logo-text {
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
 
-    .stats strong {
-      display: block;
-      font-size: 20px;
-      color: #e60000;
-    }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
 
-    .hero-buttons {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+        .nav-menu a {
+            color: var(--pure-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
 
-    .hero-buttons .btn-start {
-      background: linear-gradient(90deg, #ff3b2d, #e60000);
-      padding: 12px 28px;
-      border: none;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 4px;
-    }
+        .nav-menu a:hover {
+            color: var(--brand-red);
+        }
 
-    .hero-buttons .btn-video {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      color: #222;
-    }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
 
-    .hero-buttons .btn-video span {
-      border: 2px solid #222;
-      border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-    }
+        .btn-primary {
+            background-color: var(--brand-red);
+            color: var(--pure-white);
+        }
 
-    /* Right side (player image) */
-    .hero-image {
-      max-width: 50%;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+        .btn-primary:hover {
+            background-color: #c62828;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+        }
 
-    .hero-image img {
-      width: 100%;
-      max-width: 400px;
-    }
-  </style>
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--brand-red);
+            border: 2px solid var(--brand-red);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--brand-red);
+            color: var(--pure-white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-gray) 0%, #ffffff 100%);
+            padding: 150px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text .highlight {
+            color: var(--brand-red);
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            background-color: var(--pure-black);
+            color: var(--pure-white);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--medium-gray);
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--brand-red);
+            display: block;
+        }
+
+        .stat-text {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--medium-gray);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--medium-gray);
+        }
+
+        .signature strong {
+            color: var(--pure-black);
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--light-gray);
+            padding: var(--section-padding);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 400px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+        }
+
+        .feature-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--pure-white);
+            padding: 40px 30px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about {
+            padding: var(--section-padding);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: var(--border-radius);
+            height: 500px;
+            position: relative;
+        }
+
+        .section-label {
+            color: var(--brand-red);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            margin: 30px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            background-color: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--brand-red);
+            transition: width 2s ease;
+        }
+
+        .progress-fill.skills { width: 90%; }
+        .progress-fill.discipline { width: 85%; }
+        .progress-fill.fitness { width: 95%; }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light-gray);
+            padding: var(--section-padding);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--pure-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--brand-red), #ff5722);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--pure-black);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+        }
+
+        .learn-more {
+            color: var(--brand-red);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        /* Tournaments Section */
+        .tournaments {
+            padding: var(--section-padding);
+        }
+
+        .tournaments-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .tournament-main h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .tournament-details {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        .next-events {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: var(--border-radius);
+        }
+
+        .event-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {
+            color: var(--brand-red);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .event-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        .event-location {
+            color: var(--medium-gray);
+            font-size: 14px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light-gray);
+            padding: var(--section-padding);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--pure-white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ddd, #ccc);
+            margin: 0 auto 20px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-role {
+            color: var(--medium-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: var(--medium-gray);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--dark-background);
+            color: var(--pure-white);
+            padding: var(--section-padding);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Blog Section */
+        .blog {
+            padding: var(--section-padding);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: var(--pure-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-category {
+            color: var(--brand-red);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blog-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: var(--medium-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: var(--brand-red);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--brand-red);
+        }
+
+        .newsletter-input.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-background);
+            color: var(--pure-white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand p {
+            color: #ccc;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: var(--pure-white);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--brand-red);
+        }
+
+        .footer-contact {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content,
+            .about-content,
+            .tournaments-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Counter Animation */
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .counter-animate {
+            animation: countUp 1s ease forwards;
+        }
+    </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header>
-    <div class="logo">🏸 SMASH</div>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">About Us</a>
-      <a href="#">Pages</a>
-      <a href="#">Blog</a>
-      <a href="#">Contact Us</a>
-    </nav>
-    <a href="#" class="btn-join">Join Now</a>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-text">
-      <div class="badge">THE BEST - BADMINTON CLUB IN TOWN</div>
-      <h1>CREATING <span>WORLD-CLASS</span><br>CHAMPION ATHLETES</h1>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Cum sociis natoque penatibus et magnis dis parturient montes.</p>
-      
-      <div class="stats">
-        <div><strong>20+</strong> Years of Experience</div>
-        <div><strong>60+</strong> Expert Coaches</div>
-        <div><strong>145+</strong> Members Joined</div>
-      </div>
-
-      <div class="hero-buttons">
-        <button class="btn-start">Get Started</button>
-        <div class="btn-video">
-          <span>▶</span> Watch Video
+    <!-- Header -->
+    <header class="header">
+    
+        <div class="header-main">
+            <div class="container">
+                <a href="#" class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">SMASH</span>
+                </a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#home">HOME</a></li>
+                        <li><a href="#about">ABOUT US</a></li>
+                        <li><a href="#pages">PAGES ▾</a></li>
+                        <li><a href="#blog">BLOG</a></li>
+                        <li><a href="#contact">CONTACT US</a></li>
+                    </ul>
+                </nav>
+                <a href="#" class="btn btn-primary">JOIN NOW</a>
+            </div>
         </div>
-      </div>
-    </div>
+    </header>
 
-    <div class="hero-image">
-      <img src="./young-woman-playing-badminton-over-white-backgroun-2021-min-PAZRKG4.png" alt="Badminton Player">
-    </div>
-  </section>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-tags">
+                        <span class="tag">THE BEST</span>
+                        <span class="tag">BADMINTON CLUB IN TOWN</span>
+                    </div>
+                    <h1>CREATING <span class="highlight">WORLD-CLASS</span> CHAMPION ATHLETES</h1>
+                    <p class="hero-description">
+                        Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, 
+                        rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number counter-animate">20+</span>
+                            <span class="stat-text">YEARS OF EXPERIENCE</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number counter-animate">60+</span>
+                            <span class="stat-text">EXPERT COACHS</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number counter-animate">145+</span>
+                            <span class="stat-text">MEMBERS JOINED</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary">GET STARTED</a>
+                        <a href="#" class="btn btn-secondary">WATCH VIDEO</a>
+                    </div>
+                    <div class="signature">
+                        <strong>Sussie Yulianti</strong><br>
+                        OLYMPIC CHAMPION Barcelona 1992
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div style="width: 400px; height: 500px; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); border-radius: 8px; margin: 0 auto; position: relative;">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #999;">
+                            <img src="young-woman-playing-badminton-over-white-backgroun-2021-min-PAZRKG4.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-overlay">
+                        <img src="young-woman-playing-badminton-over-white-backgroun-2021-min-PAZRKG4.png" alt="">
+                        <h3>MANY TROPHIES<br>World Championship</h3>
+                        <p>Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-overlay">
+                        <h3>CERTIFIED<br>World Association</h3>
+                        <p>Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-overlay">
+                        <h3>PROFESSIONAL<br>Training Program</h3>
+                        <p>Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #999;">
+                        Badminton Players<br>Training Session
+                    </div>
+                </div>
+                <div class="about-text">
+                    <div class="section-label">About Us</div>
+                    <h2>WE HAVE 20 YEARS OF EXPERIENCE IN BADMINTON</h2>
+                    <p>
+                        Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, 
+                        rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.
+                        Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.
+                    </p>
+                    <a href="#" class="btn btn-primary">ABOUT US</a>
+                    
+                    <div style="margin-top: 40px;">
+                        <h3>WHY CHOOSE US</h3>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-label">
+                                <span>SKILLS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill skills"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-label">
+                                <span>DISCIPLINE</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill discipline"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-label">
+                                <span>FITNESS</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill fitness"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-top">
+                    <div>
+                        <div class="section-label">SERVICES</div>
+                        <h2>DISCOVER OUR SERVICES</h2>
+                    </div>
+                    <a href="#" class="btn btn-secondary">VIEW MORE</a>
+                </div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>BADMINTON ACADEMY</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                    <a href="#" class="learn-more">LEARN MORE</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>GROUP LESSON</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                    <a href="#" class="learn-more">LEARN MORE</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>COURT RENT</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                    <a href="#" class="learn-more">LEARN MORE</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>TRAINING PROGRAM</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                    <a href="#" class="learn-more">LEARN MORE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tournaments Section -->
+    <section class="tournaments">
+        <div class="container">
+            <div class="tournaments-content">
+                <div class="tournament-main">
+                    <div class="section-label">TOURNAMENTS</div>
+                    <div class="section-label">COMING SOON EVENT</div>
+                    <h2>INDONESIAN BADMINTON OPEN 2025</h2>
+                    <p>
+                        Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, 
+                        rhoncus ut, imperdiet a, venenatis vitae, justo.
+                    </p>
+                    <div class="tournament-details">
+                        <strong>SUNDAY, OCTOBER 5TH 2025</strong><br>
+                        Badminton Indoor Senayan, Jakarta – Indonesia
+                    </div>
+                    <a href="#" class="btn btn-primary">BUY TICKET</a>
+                </div>
+                <div class="tournament-sidebar">
+                    <div class="next-events">
+                        <h3>NEXT BIG EVENTS</h3>
+                        <div class="event-item">
+                            <div class="event-date">DECEMBER 15TH 2025</div>
+                            <div class="event-title">RONEX TOKYO OPEN 2025</div>
+                            <div class="event-location">Tokyo, Japan</div>
+                            <a href="#" class="btn btn-primary" style="margin-top: 10px; padding: 8px 16px; font-size: 12px;">BUY TICKET</a>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">JANUARY 20TH 2026</div>
+                            <div class="event-title">RONEX INDIA OPEN 2025</div>
+                            <div class="event-location">New Delhi, India</div>
+                            <a href="#" class="btn btn-primary" style="margin-top: 10px; padding: 8px 16px; font-size: 12px;">BUY TICKET</a>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="#" style="color: var(--brand-red); text-decoration: none; font-weight: 600;">
+                                View more events CLICK HERE
+                            </a>
+                        </div>
+                    </div>
+                    <div style="width: 200px; height: 250px; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); border-radius: 8px; margin-top: 30px; position: relative;">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #999; font-size: 12px;">
+                            Badminton Player<br>Illustration
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-top">
+                    <div>
+                        <h2>WHAT THEY SAY ABOUT US</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                    <a href="#" class="btn btn-secondary">VIEW MORE</a>
+                </div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar"></div>
+                    <div class="testimonial-name">JOHN DOE</div>
+                    <div class="testimonial-role">Students</div>
+                    <div class="testimonial-text">
+                        Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. 
+                        Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar"></div>
+                    <div class="testimonial-name">CHRISTINE</div>
+                    <div class="testimonial-role">Students</div>
+                    <div class="testimonial-text">
+                        Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. 
+                        Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar"></div>
+                    <div class="testimonial-name">KEVIN JOE</div>
+                    <div class="testimonial-role">Students</div>
+                    <div class="testimonial-text">
+                        Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. 
+                        Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar"></div>
+                    <div class="testimonial-name">DONNA YEN</div>
+                    <div class="testimonial-role">Students</div>
+                    <div class="testimonial-text">
+                        Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. 
+                        Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>JOIN US NOW & GET FREE TRAINING!</h2>
+            <p>
+                Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, 
+                rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.
+            </p>
+            <a href="#" class="btn btn-primary">Join Now</a>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2>LATEST BLOG & ARTICLES</h2>
+                <p>Stay updated with the latest news, tips, and insights from the world of badminton.</p>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">Trends</div>
+                        <h3 class="blog-title">Latest Badminton Training Techniques</h3>
+                        <p class="blog-excerpt">Lorem ipsum dolor sit amet, consectetuer adipiscing…</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">News</div>
+                        <h3 class="blog-title">Championship Results and Highlights</h3>
+                        <p class="blog-excerpt">Lorem ipsum dolor sit amet, consectetuer adipiscing…</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">Insight</div>
+                        <h3 class="blog-title">Mental Preparation for Tournaments</h3>
+                        <p class="blog-excerpt">Lorem ipsum dolor sit amet, consectetuer adipiscing…</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe Our Newsletter</h2>
+            <form class="newsletter-form" id="newsletterForm">
+                <input 
+                    type="email" 
+                    class="newsletter-input" 
+                    placeholder="Enter your email address"
+                    id="emailInput"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <div class="error-message" id="errorMessage" style="display: none;">Input Invalid</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"></div>
+                        <span class="logo-text">SMASH</span>
+                    </a>
+                    <p>
+                        Professional badminton training school dedicated to creating world-class champion athletes. 
+                        Join us and take your game to the next level.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#events">Event</a></li>
+                        <li><a href="#ticket">Ticket</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>USEFUL LINKS</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms and Conditions</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
+                        <li><a href="#support">Support</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#career">Career</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>GET IN TOUCH</h4>
+                    <div class="footer-contact">
+                        <p><strong>Address:</strong><br>123 Badminton Street, Sports City, SC 12345</p>
+                        <p><strong>Phone:</strong><br>+1 (555) 123-4567</p>
+                        <p><strong>Email:</strong><br>info@smashbadminton.com</p>
+                        <p><strong>Hours:</strong><br>Mon-Fri: 6:00 AM - 10:00 PM<br>Sat-Sun: 7:00 AM - 9:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Badminton School & Sports Club Themes. Powered by Gutenverse Blocks Addons</p>
+                <p>Copyright © 2025. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Newsletter form validation
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('emailInput');
+            const errorMessage = document.getElementById('errorMessage');
+            const email = emailInput.value.trim();
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                emailInput.classList.add('error');
+                errorMessage.style.display = 'block';
+            } else {
+                emailInput.classList.remove('error');
+                errorMessage.style.display = 'none';
+                alert('Thank you for subscribing to our newsletter!');
+                emailInput.value = '';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .testimonial-card, .blog-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
 </body>
 </html>
